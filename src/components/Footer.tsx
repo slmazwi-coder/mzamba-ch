@@ -56,7 +56,7 @@ export const Footer = () => {
 
         {/* Bottom */}
         <div className="border-t border-white/10 pt-4 text-center text-sm text-white/50">
-          &copy; {new Date().getFullYear()} Mzamba Comprehensive High School. All rights reserved.
+          <span className="mr-1">&copy; {new Date().getFullYear()} Mzamba Comprehensive High School. All rights reserved.</span>
           <p className="mt-1 text-xs text-white/40">Bizana, Alfred Nzo East District, Eastern Cape &middot; Quintile 2 &middot; No-Fee School &middot; EMIS: 200500824</p>
           <Link to="/admin/login" className="text-white/30 hover:text-white/60 text-xs mt-2 inline-block transition-colors">Staff Portal</Link>
         </div>
