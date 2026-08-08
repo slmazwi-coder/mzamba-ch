@@ -31,10 +31,10 @@ export const Navbar = () => {
                 alt="Mzamba CHS Logo"
                 className="h-12 w-12 shrink-0 rounded-lg shadow-md object-contain bg-white/10"
               />
-              <div className="min-w-0">
-                <span className="md:hidden text-sm font-bold text-white block leading-tight">Mzamba CHS</span>
+              <div className="min-w-0 flex flex-col">
+                <span className="md:hidden text-sm font-bold text-white leading-tight">Mzamba CHS</span>
                 <span className="hidden md:block text-base font-bold text-white leading-tight">Mzamba Comprehensive High School</span>
-                <span className="text-xs font-semibold tracking-wide uppercase text-white/70">Strive for success</span>
+                <span className="text-xs font-semibold tracking-wide uppercase text-white/70 leading-tight">Strive for success</span>
               </div>
             </Link>
             <div className="hidden md:flex items-center gap-3 shrink-0">
