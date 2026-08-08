@@ -1,22 +1,45 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const slides = [
-  { url: '/assets/hero/hero1.jpg', caption: 'Excellence in Education' },
-  { url: '/assets/hero/hero2.jpg', caption: 'Proudly Serving Bizana' },
-  { url: '/assets/hero/hero3.jpg', caption: 'Future-Focused Learning' },
-  { url: '/assets/hero/hero4.jpg', caption: 'Discipline and Dedication' },
+  { 
+    url: '/assets/hero/hero1.jpg', 
+    title: 'Strive for success',
+    subtitle: 'Mzamba Comprehensive High School',
+    btn: 'Apply Now',
+    link: '/admissions'
+  },
+  { 
+    url: '/assets/hero/hero2.jpg', 
+    title: 'Quality Education',
+    subtitle: 'CAPS Curriculum Grade 8-12',
+    btn: 'View Subjects',
+    link: '/subjects'
+  },
+  { 
+    url: '/assets/hero/hero3.jpg', 
+    title: 'Dedicated Staff',
+    subtitle: '37 Educators for 1506 Learners',
+    btn: 'Meet Our Staff',
+    link: '/staff'
+  },
+  { 
+    url: '/assets/hero/hero4.jpg', 
+    title: 'Holistic Learning',
+    subtitle: 'Sports, Arts & Academic Excellence',
+    btn: 'Achievements',
+    link: '/achievements'
+  },
 ];
 
 export const Hero = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [failed, setFailed] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % slides.length);
-    }, 7000);
+    }, 6000);
     return () => clearInterval(timer);
   }, []);
 
@@ -24,116 +47,57 @@ export const Hero = () => {
   const prev = () => setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
 
   const slide = slides[currentIndex];
-  const showImage = !!slide.url && !failed[currentIndex];
 
   return (
-    <section className="relative w-full h-[480px] sm:h-[540px] md:h-[600px] overflow-hidden bg-school-blue">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentIndex}
-          initial={{ opacity: 0, scale: 1.02 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.995 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="absolute inset-0 z-0"
-        >
-          {showImage ? (
-            <img
-              src={slide.url}
-              alt={slide.caption}
-              className="h-full w-full object-cover object-center"
-              onError={() => setFailed((p) => ({ ...p, [currentIndex]: true }))}
-            />
-          ) : (
-            <div className="h-full w-full bg-gradient-to-br from-[#0F172A] via-[#1B2A4A] to-[#7B1B2B] flex items-center justify-center">
-              <div className="text-center text-white/70 px-6">
-                <div className="mx-auto mb-3 w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center border border-white/15">
-                  <ImageIcon />
-                </div>
-                <div className="font-semibold">Hero image placeholder</div>
-                <div className="text-sm text-white/60">Add images to <span className="font-mono">public/assets/hero/</span></div>
-              </div>
-            </div>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/30" />
-        </motion.div>
-      </AnimatePresence>
+    <div className="relative">
+      {/* Hero Section */}
+      <div className="relative h-[400px] w-full overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={slide.url} alt={slide.title} className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1B2A4A]/90 via-[#1B2A4A]/60 to-transparent" />
+        </div>
 
-      <div className="absolute inset-0 z-20 flex items-center justify-center px-4 text-center">
-        <div className="max-w-4xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-lg"
-          >
-            Mzamba Comprehensive High School
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
-            className="mt-4 text-lg md:text-2xl font-light italic text-white/90 drop-shadow-md"
-          >
-            &ldquo;Strive for success&rdquo;
-          </motion.p>
+        <div className="relative h-full max-w-6xl mx-auto px-4 flex items-center">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut', delay: 0.2 }}
-            className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
+            key={currentIndex}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-white max-w-xl"
           >
-            <a
-              href="/admissions"
-              className="inline-flex items-center justify-center px-8 py-3 rounded-lg bg-white text-school-blue font-bold hover:bg-gray-100 transition-colors shadow-lg"
-            >
-              Admissions
-            </a>
-            <a
-              href="/about"
-              className="inline-flex items-center justify-center px-8 py-3 rounded-lg border-2 border-white text-white font-bold hover:bg-white/10 transition-colors"
-            >
-              Learn More
+            <h1 className="text-4xl md:text-5xl font-bold mb-2">{slide.title}</h1>
+            <p className="text-xl md:text-2xl text-white/80 mb-6">{slide.subtitle}</p>
+            <a href={slide.link} className="inline-flex items-center gap-2 bg-white text-[#1B2A4A] px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+              {slide.btn}
             </a>
           </motion.div>
         </div>
+
+        <button onClick={prev} className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/20 text-white hover:bg-white/40 transition">
+          <ChevronLeft size={28} />
+        </button>
+        <button onClick={next} className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/20 text-white hover:bg-white/40 transition">
+          <ChevronRight size={28} />
+        </button>
+
+        <div className="absolute bottom-16 left-1/2 -translate-x-1/2 flex gap-2">
+          {slides.map((_, i) => (
+            <button key={i} onClick={() => setCurrentIndex(i)} className={`w-2 h-2 rounded-full transition-all ${i === currentIndex ? 'bg-white w-6' : 'bg-white/40'}`} />
+          ))}
+        </div>
       </div>
 
-      <motion.p
-        key={`caption-${currentIndex}`}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: 'easeOut' }}
-        className="absolute bottom-20 left-0 right-0 text-center z-20 text-white/75 text-sm md:text-base font-medium uppercase tracking-widest drop-shadow"
-      >
-        {slide.caption}
-      </motion.p>
-
-      <button
-        onClick={prev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full transition-colors"
-        aria-label="Previous slide"
-      >
-        <ChevronLeft size={24} />
-      </button>
-      <button
-        onClick={next}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full transition-colors"
-        aria-label="Next slide"
-      >
-        <ChevronRight size={24} />
-      </button>
-
-      <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-30">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrentIndex(i)}
-            className={`w-2.5 h-2.5 rounded-full transition-all ${i === currentIndex ? 'bg-white scale-125' : 'bg-white/40 hover:bg-white/60'}`}
-            aria-label={`Go to slide ${i + 1}`}
+      {/* Logo overlapping */}
+      <div className="relative -mt-10 flex justify-center z-10">
+        <div className="relative">
+          <div className="absolute -inset-3 bg-[#D4AF37] rounded-2xl opacity-25 blur-lg"></div>
+          <img 
+            src="/assets/logo/logo.png" 
+            alt="Mzamba CHS Logo" 
+            className="relative w-24 h-24 rounded-2xl object-contain border-4 border-white shadow-2xl bg-white p-1"
           />
-        ))}
+        </div>
       </div>
-    </section>
+    </div>
   );
 };

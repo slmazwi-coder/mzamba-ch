@@ -107,7 +107,7 @@ export const ExtraCurricular = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {accolades.map((a, i) => (
               <div key={i} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: '#7B1B2B' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: '#D4AF37' }}>
                   <Trophy size={18} className="text-white" />
                 </div>
                 <div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -8,15 +8,13 @@ import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Staff } from './pages/Staff';
 import { Subjects } from './pages/Subjects';
-import { Gallery } from './pages/Gallery';
 import { Documents } from './pages/Documents';
 import { Achievements } from './pages/Achievements';
 import { Activities } from './pages/Activities';
 import { Admissions } from './pages/Admissions';
 import { Contact } from './pages/Contact';
-import { ParentLanding } from './pages/ParentLanding';
-import { ParentLogin } from './pages/ParentLogin';
-import { ParentPortal } from './pages/ParentPortal';
+import { StudentLogin } from './pages/StudentLogin';
+import { StudentPortal } from './pages/StudentPortal';
 
 // Admin imports
 import { AdminLogin } from './admin/AdminLogin';
@@ -56,19 +54,15 @@ export default function App() {
         <Route path="/about" element={<PageShell><About /></PageShell>} />
         <Route path="/staff" element={<PageShell><Staff /></PageShell>} />
         <Route path="/subjects" element={<PageShell><Subjects /></PageShell>} />
-        <Route path="/gallery" element={<PageShell><Gallery /></PageShell>} />
         <Route path="/documents" element={<PageShell><Documents /></PageShell>} />
         <Route path="/achievements" element={<PageShell><Achievements /></PageShell>} />
         <Route path="/activities" element={<PageShell><Activities /></PageShell>} />
         <Route path="/admissions" element={<PageShell><Admissions /></PageShell>} />
         <Route path="/contact" element={<PageShell><Contact /></PageShell>} />
 
-        {/* Parent portal routes */}
-        <Route path="/parent" element={<ParentLanding />} />
-        <Route path="/parent/login" element={<ParentLogin />} />
-        <Route path="/parent/portal" element={<ParentPortal />} />
-        <Route path="/learner" element={<Navigate to="/parent" replace />} />
-        <Route path="/learner/login" element={<Navigate to="/parent/login" replace />} />
+        {/* Student portal routes */}
+        <Route path="/student/login" element={<StudentLogin />} />
+        <Route path="/student" element={<StudentPortal />} />
 
         {/* Admin routes */}
         <Route path="/admin/login" element={<AdminLogin />} />
@@ -80,12 +74,9 @@ export default function App() {
           <Route path="documents" element={<DocumentsEditor />} />
           <Route path="extra-curricular" element={<ExtraCurricularEditor />} />
           <Route path="applications" element={<ApplicationsEditor />} />
-          <Route path="learner-documents" element={<StudentDocsEditor />} />
+          <Route path="student-documents" element={<StudentDocsEditor />} />
           <Route path="contact" element={<ContactEditor />} />
         </Route>
-
-        {/* Catch-all: redirect unknown paths to home instead of showing a blank page */}
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <ChatbotWidget />

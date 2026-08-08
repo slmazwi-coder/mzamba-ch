@@ -3,14 +3,14 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const galleryImages = [
-  { src: '/assets/hero/hero1.jpg', caption: 'Mzamba CHS awards and certificates', category: 'Awards' },
+  { src: '/assets/hero/hero1.jpg', caption: 'Academic awards and certificates', category: 'Awards' },
   { src: '/assets/hero/hero2.jpg', caption: 'Proud Mzamba CHS learners', category: 'School Life' },
   { src: '/assets/hero/hero3.jpg', caption: 'Academic achievement celebration', category: 'Awards' },
   { src: '/assets/hero/hero4.jpg', caption: 'Certificate of excellence', category: 'Awards' },
   { src: '/assets/about/campus.jpg', caption: 'Staff and learners celebration', category: 'School Life' },
   { src: '/assets/gallery/gallery1.jpg', caption: 'Sports and cultural event', category: 'Sports & Culture' },
   { src: '/assets/gallery/gallery2.jpg', caption: 'Mzamba CHS learners', category: 'School Life' },
-  { src: '/assets/gallery/gallery3.jpg', caption: 'School group photo', category: 'School Life' },
+  { src: '/assets/gallery/gallery3.jpg', caption: 'School group and admissions poster', category: 'School Life' },
 ];
 
 const categories = ['All', 'School Life', 'Awards', 'Sports & Culture'];
@@ -80,18 +80,9 @@ export const Gallery = () => {
               <button onClick={(e) => { e.stopPropagation(); closeLightbox(); }} className="absolute top-4 right-4 text-white hover:text-gray-300"><X size={28} /></button>
               <button onClick={(e) => { e.stopPropagation(); prevImage(); }} className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300"><ChevronLeft size={36} /></button>
               <button onClick={(e) => { e.stopPropagation(); nextImage(); }} className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300"><ChevronRight size={36} /></button>
-              <motion.img
-                key={lightboxIdx}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                src={filtered[lightboxIdx].src}
-                alt={filtered[lightboxIdx].caption}
-                className="max-h-[80vh] max-w-[90vw] object-contain rounded-lg shadow-2xl"
-                onClick={(e) => e.stopPropagation()}
-              />
-              <div className="absolute bottom-6 left-0 right-0 text-center text-white/80 text-sm font-medium">
-                {filtered[lightboxIdx].caption}
+              <div className="max-w-4xl max-h-[85vh]" onClick={(e) => e.stopPropagation()}>
+                <img src={filtered[lightboxIdx].src} alt={filtered[lightboxIdx].caption} className="max-h-[80vh] rounded-lg object-contain mx-auto" />
+                <p className="text-white text-center mt-3 text-sm">{filtered[lightboxIdx].caption}</p>
               </div>
             </motion.div>
           )}

@@ -18,7 +18,7 @@ export const Contact = () => {
                   <div>
                     <p className="font-semibold">Physical Address</p>
                     <p className="text-sm text-gray-500">Esikhumbeni A/A, Mzamba Location, Bizana, 4800</p>
-                    <p className="text-sm text-gray-500">Alfred Nzo East District, Eastern Cape</p>
+                    <p className="text-sm text-gray-500">Eastern Cape, South Africa</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3 text-gray-700">
@@ -36,10 +36,10 @@ export const Contact = () => {
                   </div>
                 </div>
                 <div className="flex items-start gap-3 text-gray-700">
-                  <Phone className="shrink-0 mt-0.5 text-school-blue" size={20} />
+                  <Mail className="shrink-0 mt-0.5 text-school-blue" size={20} />
                   <div>
-                    <p className="font-semibold">Principal</p>
-                    <p className="text-sm text-gray-500">Mrs Y.H. Magidela</p>
+                    <p className="font-semibold">Email</p>
+                    <p className="text-sm text-gray-500">200500824@ecschools.org.za</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3 text-gray-700">
@@ -49,13 +49,6 @@ export const Contact = () => {
                     <p className="text-sm text-gray-500">Monday – Thursday: 07:45 – 15:00</p>
                     <p className="text-sm text-gray-500">Friday: 07:45 – 13:00</p>
                     <p className="text-sm text-gray-500">Closed on weekends and public holidays</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 text-gray-700">
-                  <Mail className="shrink-0 mt-0.5 text-school-blue" size={20} />
-                  <div>
-                    <p className="font-semibold">Email</p>
-                    <p className="text-sm text-gray-500">principal.200500824@ecschools.org.za</p>
                   </div>
                 </div>
               </div>

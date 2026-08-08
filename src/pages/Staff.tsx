@@ -1,202 +1,91 @@
 import React from 'react';
-import { staffData, type StaffMember } from '../data/staff';
 
-const categories = ['Management', 'Class Teachers', 'Subject Teachers', 'Support Staff'];
 
-const getInitials = (name: string) => {
-  const parts = name.split(' ').filter(Boolean);
-  const first = parts[0]?.[0] ?? '';
-  const last = parts.length > 1 ? parts[parts.length - 1][0] : '';
-  return `${first}${last}`.toUpperCase() || 'SS';
-};
+interface StaffMember {
+  name: string;
+  position: string;
+  subject?: string;
+  category: string;
+  image?: string;
+}
 
-const getRoleLabel = (member: StaffMember, activeCategory: string) => {
-  if (activeCategory === 'Management') {
-    if (member.position === 'Head of Department' && member.departmentHead) {
-      return `Departmental Head — ${member.departmentHead}`;
-    }
-    return member.position;
-  }
-  if (activeCategory === 'Class Teachers') {
-    return member.classTeacherFor
-      ? `Class Teacher — Grade ${member.classTeacherFor}`
-      : 'Class Teacher';
-  }
-  if (activeCategory === 'Subject Teachers') {
-    return member.subject || 'Subject Teacher';
-  }
-  return member.position;
-};
+const staffData: StaffMember[] = [
+  { name: 'Y.H. Magidela', position: 'Principal', category: 'Leadership' },
+  { name: 'Educator', position: 'Deputy Principal', category: 'Leadership' },
+  { name: 'Educator', position: 'Head of Department — Languages', category: 'Departmental Heads', subject: 'Languages' },
+  { name: 'Educator', position: 'Head of Department — Sciences', category: 'Departmental Heads', subject: 'Sciences' },
+  { name: 'Educator', position: 'Head of Department — Commerce', category: 'Departmental Heads', subject: 'Commerce' },
+  { name: 'Educator', position: 'Head of Department — Arts & Technology', category: 'Departmental Heads', subject: 'Arts & Technology' },
+  { name: 'Educator', position: 'Class Teacher — Grade 8', subject: 'Mathematics', category: 'Class Teachers' },
+  { name: 'Educator', position: 'Class Teacher — Grade 9', subject: 'Life Sciences', category: 'Class Teachers' },
+  { name: 'Educator', position: 'Class Teacher — Grade 10', subject: 'Physical Sciences', category: 'Class Teachers' },
+  { name: 'Educator', position: 'Class Teacher — Grade 11', subject: 'Accounting', category: 'Class Teachers' },
+  { name: 'Educator', position: 'Class Teacher — Grade 12', subject: 'English', category: 'Class Teachers' },
+  { name: 'Staff Member', position: 'School Administrator', category: 'Support Staff' },
+  { name: 'Staff Member', position: 'Learner Support Agent', category: 'Support Staff' },
+  { name: 'Staff Member', position: 'General Worker', category: 'Support Staff' },
+];
 
-const classOrder = (cls?: string): number => {
-  if (!cls) return 9999;
-  const grade = parseInt(cls, 10) || 0;
-  const base = cls.replace(/^\d+/, '');
-  const letter = base[0] ?? 'Z';
-  const num = base.length > 1 ? parseInt(base.slice(1), 10) || 0 : 0;
-  const letterRank = letter.toUpperCase().charCodeAt(0) - 'A'.charCodeAt(0);
-  return grade * 100 + letterRank * 10 + num;
-};
+const categories = ['Leadership', 'Departmental Heads', 'Class Teachers', 'Support Staff'];
 
-const StaffCard = ({
-  member,
-  activeCategory,
-}: {
-  member: StaffMember;
-  activeCategory: string;
-}) => {
-  const initials = getInitials(member.name);
-  const role = getRoleLabel(member, activeCategory);
-
-  return (
-    <div className="h-full rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col items-center p-6 text-center hover:-translate-y-1 bg-white border border-[#d6e5ef]">
-      <div
-        className="w-24 h-24 rounded-full flex items-center justify-center mb-4 overflow-hidden"
-        style={{ background: '#F5F0E6', border: '3px solid #7B1B2B' }}
-      >
-        {member.image ? (
-          <img
-            src={`/assets/staff/${member.image}`}
-            alt={member.name}
-            className="w-full h-full object-cover"
-            style={{ objectPosition: member.imgPosition || 'center center' }}
-            loading="lazy"
-            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-          />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#1B2A4A] to-[#7B1B2B] flex items-center justify-center text-white font-bold text-2xl font-serif">
-            {initials}
-          </div>
-        )}
-      </div>
-      <h3 className="text-sm font-bold leading-tight text-school-blue">{member.name}</h3>
-      {role && (
-        <p className="text-xs font-semibold mt-1" style={{ color: '#7B1B2B' }}>
-          {role}
-        </p>
-      )}
-      {activeCategory === 'Subject Teachers' && member.subject && (
-        <div
-          className="mt-3 w-full text-xs font-medium px-2 py-2 rounded-md text-center leading-tight"
-          style={{ background: '#F5F0E6', color: '#1B2A4A', border: '1px solid #7B1B2B' }}
-        >
-          {member.subject}
+const StaffCard = ({ member }: { member: StaffMember }) => (
+  <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col items-center p-6 text-center border border-[#d6e5ef] hover:-translate-y-1">
+    <div className="w-24 h-24 rounded-full bg-blue-50 border-4 border-[#b8d4e8] flex items-center justify-center mb-4 overflow-hidden">
+      {member.image ? (
+        <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+      ) : (
+        <div className="w-full h-full bg-gradient-to-br from-[#1B2A4A] to-[#7B1B2B] flex items-center justify-center text-white font-bold text-2xl font-serif">
+          {member.name.split(' ').map(n => n[0]).join('')}
         </div>
       )}
     </div>
-  );
-};
-
-const managementRank = (member: StaffMember) => {
-  if (member.position === 'Principal') return 0;
-  if (member.position === 'Deputy Principal') return 1;
-  if (member.position === 'Head of Department') return 2;
-  return 3;
-};
+    <h3 className="text-sm font-bold text-school-blue leading-tight">{member.name}</h3>
+    <p className="text-xs font-semibold mt-1 text-school-blue">{member.position}</p>
+    {member.subject && (
+      <span className="mt-2 inline-block bg-blue-50 text-school-blue text-xs font-medium px-3 py-1 rounded-full">
+        {member.subject}
+      </span>
+    )}
+  </div>
+);
 
 export const Staff = () => {
-  const [activeCategory, setActiveCategory] = React.useState('Management');
-
-  const filtered = React.useMemo(() => {
-    const list = staffData.filter((m) => m.categories.includes(activeCategory));
-    if (activeCategory === 'Management') {
-      return [...list].sort((a, b) => managementRank(a) - managementRank(b) || a.name.localeCompare(b.name));
-    }
-    if (activeCategory === 'Class Teachers') {
-      return [...list].sort((a, b) => classOrder(a.classTeacherFor) - classOrder(b.classTeacherFor) || a.name.localeCompare(b.name));
-    }
-    if (activeCategory === 'Support Staff') {
-      return [...list].sort((a, b) => (a.supportOrder ?? 99) - (b.supportOrder ?? 99) || a.name.localeCompare(b.name));
-    }
-    if (activeCategory === 'Subject Teachers') {
-      return [...list].sort((a, b) => {
-        const rank = (m: StaffMember) => {
-          if (m.categories.includes('Management')) return 0;
-          if (m.categories.includes('Class Teachers')) return 1;
-          return 2;
-        };
-        return rank(a) - rank(b) || a.name.localeCompare(b.name);
-      });
-    }
-    return list.sort((a, b) => a.name.localeCompare(b.name));
-  }, [activeCategory]);
-
-  const counts = React.useMemo(
-    () =>
-      Object.fromEntries(
-        categories.map((cat) => [cat, staffData.filter((m) => m.categories.includes(cat)).length])
-      ),
-    []
-  );
+  const [activeCategory, setActiveCategory] = React.useState('Leadership');
+  const filtered = staffData.filter(m => m.category === activeCategory);
 
   return (
-    <div className="min-h-screen py-12 px-4" style={{ background: '#F5F0E6' }}>
+    <div className="min-h-screen py-12 px-4" style={{ background: '#f0f6fa' }}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10">
           <h1 className="text-4xl font-extrabold tracking-tight mb-3 text-school-blue">Our Staff</h1>
-          <p className="text-gray-500 max-w-xl mx-auto">
-            Meet the dedicated management, educators and support staff who make Mzamba CHS thrive every day.
-          </p>
-          <p className="text-sm text-gray-400 mt-2 italic">Names and positions are placeholders until confirmed with the school.</p>
+          <p className="text-gray-500 max-w-xl mx-auto">Meet the dedicated educators and support staff who make Mzamba CHS thrive every day.</p>
+          <p className="text-sm text-gray-400 mt-2 italic">Staff details will be updated by school administration.</p>
         </div>
 
         {/* Category tabs */}
         <div className="flex flex-wrap gap-2 justify-center mb-10">
-          {categories.map((cat) => (
+          {categories.map(cat => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-sm font-bold border-2 transition-all flex items-center gap-2 ${
-                activeCategory === cat
-                  ? 'bg-school-blue text-white border-school-blue'
-                  : 'bg-white text-school-blue border-school-blue hover:bg-blue-50'
-              }`}
+              className={`px-5 py-2.5 rounded-full text-sm font-bold border-2 transition-all ${activeCategory === cat ? 'bg-school-blue text-white border-school-blue' : 'bg-white text-school-blue border-school-blue hover:bg-blue-50'}`}
             >
               {cat}
-              <span
-                className={`text-xs px-2 py-0.5 rounded-full ${
-                  activeCategory === cat ? 'bg-white/20 text-white' : 'bg-blue-50 text-school-blue'
-                }`}
-              >
-                {counts[cat]}
-              </span>
             </button>
           ))}
         </div>
 
-        {activeCategory === 'Management' ? (
-          <div className="flex flex-col items-center gap-5 max-w-2xl mx-auto">
-            <div className="w-full max-w-[260px] h-full">
-              <StaffCard member={filtered[0]} activeCategory={activeCategory} />
-            </div>
-            {filtered.length > 1 && (
-              <div className="grid grid-cols-2 gap-5 w-full justify-items-center auto-rows-fr">
-                {filtered.slice(1, 3).map((member) => (
-                  <div key={member.name} className="w-full max-w-[260px] h-full">
-                    <StaffCard member={member} activeCategory={activeCategory} />
-                  </div>
-                ))}
-              </div>
-            )}
-            {filtered.length > 3 && (
-              <div className="grid grid-cols-2 gap-5 w-full justify-items-center auto-rows-fr">
-                {filtered.slice(3).map((member) => (
-                  <div key={member.name} className="w-full max-w-[260px] h-full">
-                    <StaffCard member={member} activeCategory={activeCategory} />
-                  </div>
-                ))}
-              </div>
-            )}
+        {/* Staff group photo */}
+        <div className="mb-10 rounded-2xl overflow-hidden shadow-lg max-h-72 relative">
+          <img src="/assets/gallery/gallery1.jpg" alt="Mzamba CHS staff" className="w-full object-cover object-top" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+          <div className="absolute inset-0 bg-gradient-to-t from-school-blue/60 to-transparent flex items-end p-6">
+            <p className="text-white font-bold text-lg">Our dedicated team of educators</p>
           </div>
-        ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 auto-rows-fr">
-            {filtered.map((member) => (
-              <div key={member.name} className="h-full">
-                <StaffCard member={member} activeCategory={activeCategory} />
-              </div>
-            ))}
-          </div>
-        )}
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          {filtered.map((member, i) => <div key={i}><StaffCard member={member} /></div>)}
+        </div>
       </div>
     </div>
   );

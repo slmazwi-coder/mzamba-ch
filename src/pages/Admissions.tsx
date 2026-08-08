@@ -8,7 +8,6 @@ import {
   ChevronRight,
   ChevronLeft,
   AlertCircle,
-  Download,
 } from 'lucide-react';
 import {
   generateId,
@@ -17,7 +16,6 @@ import {
   setApplications,
   type Application,
   type UploadedFile,
-  type LearnerParticulars,
 } from '../admin/utils/storage';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -107,14 +105,14 @@ export const Admissions = () => {
   // ── Step 1 state ─────────────────────────────────────────────────────────
 
   const [learner, setL] = useState({
-    surname: '', firstName: '', initials: '', otherNames: '', nickName: '',
+    surname: '', firstName: '', initials: '', otherNames: '',
     dob: '', gender: '', identificationNumber: '', citizenship: '', race: '',
     grade: '', year: '2027',
     highestGradePassed: '', yearWhenGradeWasPassed: '', accessionNo: '',
     countryOfResidence: '', province: '', physicalAddress: '', citySuburb: '', postalCode: '',
     homeLanguage: '', preferredLanguageOfInstruction: '',
     homeTelephone: '', emergencyTelephone: '', learnerCell: '', learnerEmail: '',
-    modeOfTransport: '', deceasedParent: 'None', religion: '', isBoarder: '',
+    modeOfTransport: '', deceasedParent: 'None', religion: '',
   });
 
   const [prevSchool, setPrevSchool] = useState({
@@ -249,49 +247,6 @@ export const Admissions = () => {
         averageMark:  0,
         status:       'Pending',
         submittedDate: todayISO(),
-        learner: {
-          initials: learner.initials.trim(),
-          otherNames: learner.otherNames.trim(),
-          nickName: learner.nickName.trim(),
-          identificationNumber: learner.identificationNumber.trim(),
-          citizenship: learner.citizenship.trim(),
-          race: learner.race,
-          homeLanguage: learner.homeLanguage.trim(),
-          preferredLanguageOfInstruction: learner.preferredLanguageOfInstruction,
-          physicalAddress: learner.physicalAddress.trim(),
-          citySuburb: learner.citySuburb.trim(),
-          postalCode: learner.postalCode.trim(),
-          province: learner.province,
-          countryOfResidence: learner.countryOfResidence.trim(),
-          isBoarder: learner.isBoarder,
-          modeOfTransport: learner.modeOfTransport,
-          deceasedParent: learner.deceasedParent as LearnerParticulars['deceasedParent'],
-          religion: learner.religion.trim(),
-          accessionNo: learner.accessionNo.trim(),
-          highestGradePassed: learner.highestGradePassed.trim(),
-          yearWhenGradeWasPassed: learner.yearWhenGradeWasPassed.trim(),
-        },
-        learnerContact: {
-          homeTelephone: learner.homeTelephone.trim(),
-          emergencyTelephone: learner.emergencyTelephone.trim(),
-          learnerCell: learner.learnerCell.trim(),
-          learnerEmail: learner.learnerEmail.trim(),
-        },
-        previousSchoolInfo: { ...prevSchool },
-        learnerMedicalInfo: { ...medical },
-        siblingInfo: {
-          numberOfOtherChildrenAtSchool: siblings.numberOfOtherChildrenAtSchool,
-          positionInFamily: siblings.positionInFamily,
-          siblings: [
-            { name: siblings.sibling1Name, grade: siblings.sibling1Grade },
-            { name: siblings.sibling2Name, grade: siblings.sibling2Grade },
-            { name: siblings.sibling3Name, grade: siblings.sibling3Grade },
-          ].filter(s => s.name.trim()),
-        },
-        parentGuardian1: { ...parent1 },
-        parentGuardian2: hasSecondParent ? { ...parent2 } : undefined,
-        correspondenceDetails: { ...correspondence },
-        otherContactDetails: { ...otherContact },
       };
       setApplications([app, ...getApplications()]);
       setSubmitted(true);
@@ -341,22 +296,12 @@ export const Admissions = () => {
               <div>
                 <h2 className="text-2xl font-bold">Application for Admission to School</h2>
                 <p className="text-white/70 text-sm mt-1">
-                  Mzamba Comprehensive High School &nbsp;·&nbsp; Bizana, Mbizana, Eastern Cape 4800
-                </p>
-                <p className="text-white/60 text-xs mt-2 max-w-xl">
-                  Note: This form must be completed in full. All changes to be initialled or signed by the parent/guardian. Completing the form does not necessarily mean that the learner has been accepted into the school.
+                  Mzamba Comprehensive High School &nbsp;·&nbsp; Esikhumbeni A/A, Mzamba Location, Bizana, Eastern Cape
                 </p>
               </div>
               <div className="text-right text-sm text-white/70">
                 <div>Tel: 039 251 3715</div>
                 <div>Step {step} of 3</div>
-                <a
-                  href="/assets/documents/application_form.pdf"
-                  download
-                  className="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-white/90 hover:text-white hover:underline"
-                >
-                  <Download size={14} /> Download blank form
-                </a>
               </div>
             </div>
 
@@ -440,15 +385,7 @@ export const Admissions = () => {
                         </Field>
 
                         <Field label="Nick Name">
-                          <input className={inp} value={learner.nickName} onChange={e => patchL('nickName', e.target.value)} />
-                        </Field>
-
-                        <Field label="Boarder">
-                          <select className={sel} value={learner.isBoarder} onChange={e => patchL('isBoarder', e.target.value)}>
-                            <option value="">Select</option>
-                            <option>Yes</option>
-                            <option>No</option>
-                          </select>
+                          <input className={inp} value={learner.otherNames} onChange={e => patchL('otherNames', e.target.value)} />
                         </Field>
 
                         <Field label="Date of Birth (YYYY-MM-DD)" required>
@@ -489,7 +426,7 @@ export const Admissions = () => {
                         <Field label="Province (if SA)">
                           <select className={sel} value={learner.province} onChange={e => patchL('province', e.target.value)}>
                             <option value="">Select</option>
-                            {['Eastern Cape','Free State','Gauteng','KwaZulu-Natal','Limpopo','Mpumalanga','Northern Cape','North West','Western Cape'].map(p => <option key={p}>{p}</option>)}
+                            {['Eastern Cape','Free State','Gauteng','Eastern Cape','Limpopo','Mpumalanga','Northern Cape','North West','Western Cape'].map(p => <option key={p}>{p}</option>)}
                           </select>
                         </Field>
 
@@ -540,12 +477,11 @@ export const Admissions = () => {
                         <Field label="Mode of Transport">
                           <select className={sel} value={learner.modeOfTransport} onChange={e => patchL('modeOfTransport', e.target.value)}>
                             <option value="">Select</option>
-                            <option>Walking</option>
-                            <option>School Transport</option>
-                            <option>Taxi</option>
-                            <option>Bus</option>
-                            <option>Own Transport</option>
-                            <option>Other</option>
+                            <option>Formal</option>
+                            <option>Non Formal</option>
+                            <option>Both</option>
+                            <option>Father</option>
+                            <option>Mother</option>
                           </select>
                         </Field>
 
@@ -789,22 +725,8 @@ export const Admissions = () => {
                               <option value="">Select</option><option>Male</option><option>Female</option>
                             </select>
                           </Field>
-                          <Field label="Race">
-                            <select className={sel} value={parent2.race} onChange={e => patchP2('race', e.target.value)}>
-                              <option value="">Select</option>
-                              <option>African</option><option>Coloured</option><option>Indian/Asian</option><option>White</option><option>Other</option>
-                            </select>
-                          </Field>
-                          <Field label="Home Language">
-                            <input className={inp} value={parent2.homeLanguage} onChange={e => patchP2('homeLanguage', e.target.value)} />
-                          </Field>
                           <Field label="ID / Passport Number">
                             <input className={inp} value={parent2.identificationNumber} onChange={e => patchP2('identificationNumber', e.target.value)} />
-                          </Field>
-                          <Field label="Account Payer">
-                            <select className={sel} value={parent2.accountPayer} onChange={e => patchP2('accountPayer', e.target.value)}>
-                              <option>Yes</option><option>No</option>
-                            </select>
                           </Field>
                           <Field label="Residential Street Address">
                             <input className={inp} value={parent2.residentialStreetAddress} onChange={e => patchP2('residentialStreetAddress', e.target.value)} />
@@ -812,39 +734,15 @@ export const Admissions = () => {
                           <Field label="City / Suburb">
                             <input className={inp} value={parent2.citySuburb} onChange={e => patchP2('citySuburb', e.target.value)} />
                           </Field>
-                          <Field label="Code">
-                            <input className={inp} value={parent2.code} onChange={e => patchP2('code', e.target.value)} maxLength={6} />
-                          </Field>
-                          <Field label="Employer">
-                            <input className={inp} value={parent2.employer} onChange={e => patchP2('employer', e.target.value)} />
-                          </Field>
-                          <Field label="Occupation">
-                            <input className={inp} value={parent2.occupation} onChange={e => patchP2('occupation', e.target.value)} />
-                          </Field>
-                          <Field label="Surname of Spouse">
-                            <input className={inp} value={parent2.surnameOfSpouse} onChange={e => patchP2('surnameOfSpouse', e.target.value)} />
-                          </Field>
-                          <Field label="Occupation of Spouse">
-                            <input className={inp} value={parent2.occupationOfSpouse} onChange={e => patchP2('occupationOfSpouse', e.target.value)} />
-                          </Field>
-                          <Field label="Spouse ID Number">
-                            <input className={inp} value={parent2.spouseIdNumber} onChange={e => patchP2('spouseIdNumber', e.target.value)} />
-                          </Field>
-                          <Field label="Learner Resides with This Parent?">
-                            <select className={sel} value={parent2.learnerResidesWithThisParent} onChange={e => patchP2('learnerResidesWithThisParent', e.target.value)}>
-                              <option value="">Select</option><option>Yes</option><option>No</option>
-                            </select>
-                          </Field>
                           <Field label="Relationship to Learner">
                             <select className={sel} value={parent2.relationshipToLearner} onChange={e => patchP2('relationshipToLearner', e.target.value)}>
                               <option value="">Select</option>
                               <option>Father</option><option>Mother</option><option>Guardian</option><option>Grandparent</option><option>Other</option>
                             </select>
                           </Field>
-                          <Field label="Marital Status">
-                            <select className={sel} value={parent2.maritalStatusOfParent} onChange={e => patchP2('maritalStatusOfParent', e.target.value)}>
-                              <option value="">Select</option>
-                              <option>Married</option><option>Single</option><option>Divorced</option><option>Widowed</option><option>Other</option>
+                          <Field label="Account Payer">
+                            <select className={sel} value={parent2.accountPayer} onChange={e => patchP2('accountPayer', e.target.value)}>
+                              <option>Yes</option><option>No</option>
                             </select>
                           </Field>
                         </div>

@@ -1,6 +1,6 @@
 # Mzamba Comprehensive High School Website
 
-Official website for **Mzamba Comprehensive High School** (Mzamba CHS) — a Quintile 2, no-fee comprehensive public school in Bizana, Mbizana, Eastern Cape.
+Official website for **Mzamba Comprehensive High School** (Mzamba CHS) — a Quintile 2, no-fee comprehensive public school in Esikhumbeni A/A, Mzamba Location, Bizana, Mbizana, Eastern Cape.
 
 ## School Details
 
@@ -10,7 +10,6 @@ Official website for **Mzamba Comprehensive High School** (Mzamba CHS) — a Qui
 - **Principal**: Mrs Y.H. Magidela
 - **Motto**: "Strive for success"
 - **EMIS Number**: 200500824
-- **Examination Centre**: 4241021
 - **Grades**: 8–12 (Senior Phase & FET)
 - **Learners**: ~1,506
 - **Educators**: ~37
@@ -23,7 +22,7 @@ Official website for **Mzamba Comprehensive High School** (Mzamba CHS) — a Qui
 - **React Router 7** (client-side routing)
 - **Framer Motion** (animations)
 - **Lucide React** (icons)
-- **AI Chatbot** (Claude / Gemini integration)
+- **AI Chatbot** (Gemini integration)
 
 ## Getting Started
 
@@ -36,6 +35,7 @@ npm run dev
 
 ```bash
 npm run build
+npm run lint
 ```
 
 ## Deployment

@@ -1,93 +1,78 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { Award, Users, User, Megaphone, ArrowRight, BookOpen } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Calendar, ArrowRight } from 'lucide-react';
 
-const stats = [
-  { label: 'Total Learners', value: '1,506', icon: Users },
-  { label: 'Educators', value: '37', icon: User },
-  { label: 'Pass Rate', value: '—%', icon: Award },
-  { label: 'Grades Offered', value: '8 – 12', icon: BookOpen },
+const newsItems = [
+  {
+    title: '2027 Applications Now Open',
+    date: 'May 2026',
+    summary: 'Applications for the 2027 academic year are now open. We accept learners from Grade 8 to Grade 10.',
+    link: '/admissions'
+  },
+  {
+    title: 'Full CAPS Programme',
+    date: 'Ongoing',
+    summary: 'Academic, commercial and agricultural streams from Grade 8 to 12, including Agricultural Sciences, Accounting and Business Studies.',
+    link: '/subjects'
+  },
+  {
+    title: 'Excellence in Education',
+    date: '2025',
+    summary: 'Mzamba CHS continues to strive for academic success, sporting participation and cultural achievement.',
+    link: '/achievements'
+  },
 ];
 
 export const Home = () => {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % newsItems.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="flex flex-col">
-      {/* Notices */}
-      <section className="py-10 sm:py-12 bg-white">
-        <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="rounded-3xl border border-blue-100 bg-blue-50 p-6 sm:p-7 flex gap-4 items-start">
-              <div className="p-3 rounded-2xl bg-white border border-blue-100 text-school-blue shrink-0">
-                <Megaphone size={22} />
+      {/* Rotating News Card */}
+      <section className="py-8 bg-gray-50">
+        <div className="max-w-2xl mx-auto px-4">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="bg-white rounded-xl p-8 text-center"
+              style={{ border: '2px solid #1B2A4A' }}
+            >
+              <div className="flex items-center justify-center gap-2 text-xs font-semibold mb-3" style={{ color: '#1B2A4A' }}>
+                <Calendar size={14} />
+                <span>{newsItems[current].date}</span>
               </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="text-sm font-black uppercase tracking-widest text-school-blue">Notice</div>
-                  <span className="px-2 py-1 rounded-full text-xs font-bold bg-white border border-blue-100 text-gray-700">2027</span>
-                </div>
-                <h3 className="text-xl font-extrabold text-gray-900 mt-2">2027 Admissions applications are open</h3>
-                <p className="text-gray-700 mt-1">Applications for the <span className="font-bold">2027</span> academic year are now open. Grades 8–10.</p>
-                <a href="/admissions" className="mt-4 inline-flex items-center gap-2 text-school-blue font-bold">
-                  Apply now <ArrowRight size={18} />
-                </a>
-              </div>
-            </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">{newsItems[current].title}</h3>
+              <p className="text-gray-600 mb-4">{newsItems[current].summary}</p>
+              <a href={newsItems[current].link} className="inline-flex items-center gap-2 font-semibold" style={{ color: '#1B2A4A' }}>
+                View All <ArrowRight size={16} />
+              </a>
+            </motion.div>
+          </AnimatePresence>
 
-            <div className="rounded-3xl border border-amber-100 bg-amber-50 p-6 sm:p-7 flex gap-4 items-start">
-              <div className="p-3 rounded-2xl bg-white border border-amber-100 text-school-blue shrink-0">
-                <BookOpen size={22} />
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="text-sm font-black uppercase tracking-widest text-school-blue">Academics</div>
-                  <span className="px-2 py-1 rounded-full text-xs font-bold bg-white border border-amber-100 text-gray-700">CAPS</span>
-                </div>
-                <h3 className="text-xl font-extrabold text-gray-900 mt-2">Academic, Commercial & Agricultural</h3>
-                <p className="text-gray-700 mt-1">Full CAPS programme from Grade 8 to 12 including Agricultural Sciences, Accounting, Economics, Business Studies and more.</p>
-                <a href="/subjects" className="mt-4 inline-flex items-center gap-2 text-school-blue font-bold">
-                  View subjects <ArrowRight size={18} />
-                </a>
-              </div>
-            </div>
+          <div className="flex justify-center gap-2 mt-4">
+            {newsItems.map((_, i) => (
+              <button key={i} onClick={() => setCurrent(i)} className={`h-1.5 rounded-full transition-all ${i === current ? 'w-6' : 'w-1.5 bg-gray-300'}`} style={{ backgroundColor: i === current ? '#1B2A4A' : undefined }} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-12 bg-gray-50 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 mt-12">
-        <h2 className="section-title">Learner Numbers</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.3 }}
-              className="bg-white p-4 md:p-6 rounded-2xl shadow-xl flex flex-col md:flex-row items-center justify-center md:justify-start gap-3 md:gap-4 border-b-4 border-school-blue text-center md:text-left min-w-0"
-            >
-              <div className="p-2.5 md:p-3.5 bg-blue-50 rounded-xl text-school-blue shrink-0">
-                <stat.icon className="w-6 h-6 md:w-8 md:h-8" />
-              </div>
-              <div className="min-w-0 overflow-hidden">
-                <p className="text-xl md:text-3xl font-bold text-gray-900 break-words">{stat.value}</p>
-                <p className="text-xs md:text-sm text-gray-500 font-medium break-words leading-tight">{stat.label}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Motto Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="section-title">Our Motto</h2>
-          <p className="text-2xl text-gray-700 leading-relaxed font-light italic">
+      {/* Sleek Motto */}
+      <section className="py-10 bg-white">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <p className="text-sm text-gray-400 uppercase tracking-widest mb-2">Our Motto</p>
+          <p className="text-3xl md:text-4xl font-light italic" style={{ color: '#1B2A4A' }}>
             "Strive for success"
-          </p>
-          <p className="mt-6 text-gray-500 text-lg max-w-2xl mx-auto">
-            A Quintile 2, no-fee comprehensive public school in Mzamba Location, Bizana, Mbizana, Eastern Cape —
-            serving the Mbizana Local Municipality community, preparing learners for the National Senior Certificate from Grade 8 through Grade 12.
           </p>
         </div>
       </section>

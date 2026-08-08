@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MessageCircle, X, Send, Globe, ChevronDown, Sparkles } from 'lucide-react';
 import { getApplications, type Application } from '../admin/utils/storage';
-import { generateChatResponse } from '../services/geminiService';
 
 // ── Types ──────────────────────────────────────────────────────────────────
 type ChatRole = 'user' | 'bot';
@@ -20,6 +19,13 @@ const LANG_LABELS: Record<SupportedLang, string> = {
   zul: 'isiZulu',
   xho: 'isiXhosa',
   sot: 'Sesotho',
+};
+
+const VULAVULA_LANG_MAP: Record<SupportedLang, string> = {
+  eng: 'eng_Latn',
+  zul: 'zul_Latn',
+  xho: 'xho_Latn',
+  sot: 'sot_Latn',
 };
 
 const QUICK_QUESTIONS = [
@@ -77,7 +83,120 @@ function findApplication(apps: Application[], q: StatusQuery) {
   );
 }
 
+// ── Vulavula: detect language ────────────────────────────────────────────────
+async function detectLanguage(text: string): Promise<SupportedLang> {
+  try {
+    const key =
+      (import.meta as any).env?.VITE_VULAVULA_API_KEY ||
+      (import.meta as any).env?.VULAVULA_API_KEY ||
+      '';
+    if (!key) return 'eng';
+    const res = await fetch('https://vulavula-services.lelapa.ai/api/v1/classify/process', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CLIENT-TOKEN': key },
+      body: JSON.stringify({ text }),
+    });
+    if (!res.ok) return 'eng';
+    const data = await res.json();
+    const detected = (data?.predicted_label ?? '').toLowerCase();
+    if (detected.includes('zul')) return 'zul';
+    if (detected.includes('xho')) return 'xho';
+    if (detected.includes('sot')) return 'sot';
+    return 'eng';
+  } catch {
+    return 'eng';
+  }
+}
 
+async function translateText(text: string, src: SupportedLang, tgt: SupportedLang): Promise<string> {
+  if (src === tgt) return text;
+  try {
+    const key =
+      (import.meta as any).env?.VITE_VULAVULA_API_KEY ||
+      (import.meta as any).env?.VULAVULA_API_KEY ||
+      '';
+    if (!key) return text;
+    const res = await fetch('https://vulavula-services.lelapa.ai/api/v1/translate/process', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CLIENT-TOKEN': key },
+      body: JSON.stringify({
+        input_text: text,
+        source_lang: VULAVULA_LANG_MAP[src],
+        target_lang: VULAVULA_LANG_MAP[tgt],
+      }),
+    });
+    if (!res.ok) return text;
+    const data = await res.json();
+    return data?.translation ?? text;
+  } catch {
+    return text;
+  }
+}
+
+// ── Claude AI (Anthropic) ────────────────────────────────────────────────────
+const SYSTEM_PROMPT = `You are a warm, knowledgeable and friendly assistant for Mzamba Comprehensive High School in Bizana, Eastern Cape, South Africa.
+
+You help parents, learners, guardians and community members with anything about the school:
+- Admissions and application process
+- Required documents for applications
+- School fees, payment and financial assistance
+- School hours and term dates
+- Staff, departments and contact information
+- Academic results, achievements and activities
+- Sports, culture and extra-curricular programs
+- Student welfare and support services
+- General encouragement and guidance for parents and learners
+
+School details:
+- Name: Mzamba Comprehensive High School
+- Location: Esikhumbeni A/A, Mzamba Location, Bizana, 4800, Eastern Cape
+- Phone: 039 251 3715
+- Email: 200500824@ecschools.org.za
+- Motto: "Strive for success"
+- Principal: Mrs Y.H. Magidela
+- School hours: Monday–Thursday 07:45–15:00, Friday 07:45–13:00
+- Grades: Grade 8 to Grade 12
+- 2027 applications currently open for Grades 8–10
+- Enrolment: about 1,506 learners and 37 educators
+- Type: Quintile 2, no-fee comprehensive school
+
+Be warm, clear and concise. Always encourage. If you are unsure about something very specific, direct them to call or email the school.`;
+
+async function askClaude(userMessage: string): Promise<string> {
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: [{ role: 'user', content: userMessage }],
+      }),
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.warn('[Chatbot] Claude API error:', response.status, errText);
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    const text = data?.content
+      ?.filter((b: any) => b.type === 'text')
+      .map((b: any) => b.text)
+      .join('\n')
+      .trim();
+
+    if (!text) throw new Error('Empty response');
+    return text;
+  } catch (err) {
+    console.error('[Chatbot] Claude request failed:', err);
+    return 'I\'m having trouble connecting right now. Please contact the school directly at 039 251 3715.';
+  }
+}
 
 // ── Main ChatbotWidget ───────────────────────────────────────────────────────
 export function ChatbotWidget(props: { defaultOpen?: boolean }) {
@@ -156,17 +275,31 @@ export function ChatbotWidget(props: { defaultOpen?: boolean }) {
         return;
       }
 
-      // 2. Ask Gemini in the currently selected language
-      const reply = await generateChatResponse(text, LANG_LABELS[currentLang]);
+      // 2. Detect language
+      const detectedLang = await detectLanguage(text);
+      setCurrentLang(detectedLang);
+
+      // 3. Translate to English if needed
+      const englishText = detectedLang !== 'eng'
+        ? await translateText(text, detectedLang, 'eng')
+        : text;
+
+      // 4. Ask Claude
+      const englishReply = await askClaude(englishText);
+
+      // 5. Translate reply back if needed
+      const finalReply = detectedLang !== 'eng'
+        ? await translateText(englishReply, 'eng', detectedLang)
+        : englishReply;
 
       setMessages((prev) => [
         ...prev,
         {
           id: uid(),
           role: 'bot',
-          text: reply,
+          text: finalReply,
           createdAt: Date.now(),
-          detectedLang: currentLang !== 'eng' ? LANG_LABELS[currentLang] : undefined,
+          detectedLang: detectedLang !== 'eng' ? LANG_LABELS[detectedLang] : undefined,
         },
       ]);
     } catch {
@@ -175,7 +308,7 @@ export function ChatbotWidget(props: { defaultOpen?: boolean }) {
         {
           id: uid(),
           role: 'bot',
-          text: 'Something went wrong. Please contact the school at 039 251 3715.',
+          text: 'Something went wrong. Please contact the school at 039 251 3715 or message us on Facebook: Mzamba CHS.',
           createdAt: Date.now(),
         },
       ]);

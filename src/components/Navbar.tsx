@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Users } from 'lucide-react';
+import { Menu, X, User } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 const navLinks = [
@@ -8,7 +8,6 @@ const navLinks = [
   { name: 'About', path: '/about' },
   { name: 'Staff', path: '/staff' },
   { name: 'Subjects', path: '/subjects' },
-  { name: 'Gallery', path: '/gallery' },
   { name: 'Documents', path: '/documents' },
   { name: 'Achievements', path: '/achievements' },
   { name: 'Activities', path: '/activities' },
@@ -21,104 +20,57 @@ export const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="glass-nav">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-3 min-w-0">
-            <img
-              src="/assets/logo/logo.png"
-              alt="Mzamba CHS Logo"
-              className="h-10 w-10 md:h-11 md:w-11 shrink-0 rounded-lg border-2 border-[#D4AF37] shadow-md object-contain bg-white"
-            />
-            <div className="min-w-0">
-              <span className="md:hidden block text-sm font-bold text-school-blue leading-tight truncate">
-                Mzamba CHS
-              </span>
-              <span className="hidden md:block text-base lg:text-lg font-bold text-school-blue leading-tight truncate">
-                Mzamba Comprehensive High School
-              </span>
-            </div>
-          </Link>
-
-          <div className="hidden md:flex items-center gap-3 shrink-0">
-            <Link
-              to="/parent"
-              className={cn(
-                'px-4 py-2 rounded-lg text-sm font-bold transition-colors inline-flex items-center gap-2',
-                location.pathname.startsWith('/parent')
-                  ? 'text-white bg-school-blue'
-                  : 'text-school-blue border border-school-blue hover:bg-school-blue hover:text-white'
-              )}
-            >
-              <Users size={16} /> Parent Portal
+    <nav className="glass-nav w-full">
+      {/* Header - maroon */}
+      <div className="w-full bg-[#1B2A4A]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <Link to="/" className="flex items-center gap-3 min-w-0 flex-1">
+              <img
+                src="/assets/logo/logo.png"
+                alt="Mzamba CHS Logo"
+                className="h-12 w-12 shrink-0 rounded-lg shadow-md object-contain bg-white/10"
+              />
+              <div className="min-w-0">
+                <span className="md:hidden text-sm font-bold text-white block leading-tight">Mzamba CHS</span>
+                <span className="hidden md:block text-base font-bold text-white leading-tight">Mzamba Comprehensive High School</span>
+                <span className="text-xs font-semibold tracking-wide uppercase text-white/70">Strive for success</span>
+              </div>
             </Link>
-          </div>
-
-          <div className="md:hidden flex items-center shrink-0 ml-2">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-600 hover:text-school-blue p-2"
-              aria-label={isOpen ? 'Close menu' : 'Open menu'}
-            >
-              {isOpen ? <X size={26} /> : <Menu size={26} />}
-            </button>
+            <div className="hidden md:flex items-center gap-3 shrink-0">
+              <Link to="/student/login" className="px-4 py-2 rounded-lg text-sm font-bold text-white border border-white/50 hover:bg-white hover:text-[#1B2A4A] transition">
+                <User size={15} className="inline mr-1" /> Student Portal
+              </Link>
+            </div>
+            <div className="md:hidden flex items-center shrink-0 ml-2">
+              <button onClick={() => setIsOpen(!isOpen)} className="text-white hover:text-white/70 p-2" aria-label="Open menu">
+                {isOpen ? <X size={26} /> : <Menu size={26} />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
-
-      <div className="hidden md:block border-t border-gray-100 bg-white/80">
+      {/* Links - white background */}
+      <div className="hidden md:block bg-white w-full border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center flex-wrap gap-x-1 gap-y-0 py-1.5">
+          <div className="flex items-center justify-center flex-wrap gap-x-1 gap-y-0 py-1">
             {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={cn(
-                  'px-2.5 lg:px-3 py-1.5 rounded-md text-xs lg:text-sm font-medium transition-colors whitespace-nowrap',
-                  location.pathname === link.path
-                    ? 'text-school-blue bg-blue-50 font-semibold'
-                    : 'text-gray-600 hover:text-school-blue hover:bg-gray-50'
-                )}
-              >
+              <Link key={link.path} to={link.path} className={cn('px-4 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap', location.pathname === link.path ? 'text-white bg-[#1B2A4A] font-semibold' : 'text-gray-600 hover:text-[#1B2A4A] hover:bg-gray-100')}>
                 {link.name}
               </Link>
             ))}
           </div>
         </div>
       </div>
-
+      {/* Mobile menu */}
       {isOpen && (
         <div className="md:hidden bg-white border-t border-gray-100 shadow-lg">
-          <div className="px-3 pt-2 pb-4 space-y-1">
+          <div className="px-4 py-2">
             {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                onClick={() => setIsOpen(false)}
-                className={cn(
-                  'flex items-center px-4 py-3 rounded-lg text-sm font-medium transition-colors',
-                  location.pathname === link.path
-                    ? 'text-school-blue bg-blue-50 font-semibold'
-                    : 'text-gray-700 hover:text-school-blue hover:bg-gray-50'
-                )}
-              >
+              <Link key={link.path} to={link.path} onClick={() => setIsOpen(false)} className={cn('block py-3 text-base font-medium border-b border-gray-50', location.pathname === link.path ? 'text-[#1B2A4A] font-semibold' : 'text-gray-600')}>
                 {link.name}
               </Link>
             ))}
-            <div className="pt-2 border-t border-gray-100">
-              <Link
-                to="/parent"
-                onClick={() => setIsOpen(false)}
-                className={cn(
-                  'flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-bold transition-colors',
-                  location.pathname.startsWith('/parent')
-                    ? 'text-white bg-school-blue'
-                    : 'text-school-blue bg-blue-50 hover:bg-blue-100'
-                )}
-              >
-                <Users size={15} /> Parent Portal
-              </Link>
-            </div>
           </div>
         </div>
       )}
